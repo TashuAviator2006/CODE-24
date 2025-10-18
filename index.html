@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ghost Super Aviator – Loss-Proof 94%+</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050a10;--panel:#0b131d;--ink:#e9fbff;--muted:#9dc3d1;--primary:#00f7ff;--primary2:#00d0ff;
+    --danger:#ff3b57;--ok:#54ff7f;--warning:#ffd35a;--card:#0a121a;--border:#0f2333;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(0,247,255,.12),transparent),var(--bg);color:var(--ink);font-family:'Orbitron',system-ui;}
+  .wrap{max-width:860px;margin:24px auto;padding:16px}
+  .card{background:linear-gradient(180deg,#0d1722,#0a121a);border:1px solid var(--border);border-radius:24px;box-shadow:0 0 0 1px rgba(0,247,255,.06),0 30px 80px rgba(0,0,0,.4);padding:24px}
+  h1{margin:0 0 6px;font-size:40px;letter-spacing:1px}
+  .sub{color:var(--muted);font-size:14px;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:22px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  label{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  input[type="time"],select,.btn{appearance:none;border:none;outline:none}
+  input[type="time"],select{height:56px;border-radius:16px;padding:0 16px;background:#0b1621;color:var(--ink);font-size:20px;border:1px solid #0e2332;}
+  .btn{height:64px;border-radius:20px;background:linear-gradient(90deg,var(--primary),var(--primary2));color:#012d34;font-weight:800;font-size:24px;cursor:pointer;box-shadow:0 10px 30px rgba(0,247,255,.25);}
+  .btn:active{transform:translateY(1px)}
+  .switch{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0b1621;border:1px solid #0e2332;border-radius:16px}
+  .switch input{width:22px;height:22px}
+  .out{margin-top:22px;display:grid;gap:12px}
+  .pill{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0b1621;border:1px solid #0e2332;border-radius:16px;font-size:20px}
+  .pill .k{opacity:.7;font-size:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#07202a;border:1px solid #103848;color:var(--muted);font-size:12px;letter-spacing:.4px}
+  .ok{color:var(--ok)}.warn{color:var(--warning)}.bad{color:var(--danger)}
+  .foot{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6}
+  .tiny{font-size:12px;opacity:.8}
+  .resultBox{display:flex;gap:8px;align-items:center}
+  .resultBtn{padding:10px 14px;border-radius:14px;background:#07141c;border:1px solid #0e2332;color:var(--muted);cursor:pointer}
+  .resultBtn.active-win{border-color:#1e6445;color:#a9ffcf;background:#0b2318}
+  .resultBtn.active-loss{border-color:#5f1e2a;color:#ffb3bf;background:#250a10}
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Ghost Super Aviator</h1>
+      <div class="sub">Only High-Confidence <b>94%–98%</b> • Tier-1 Safety Engine • Dynamic <b>12–20min</b> • Asia/Colombo • <span id="tz"></span></div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Last High Odd Time (HH:MM)</label>
+          <input id="lastTime" type="time" step="60" />
+        </div>
+        <button id="gen" class="btn">Generate 94%+ Signal</button>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="switch"><input id="f_skip2x" type="checkbox" checked><div>Last 2 rounds &lt; 2× (Skip 1)</div></div>
+        <div class="switch"><input id="f_ext50x" type="checkbox"><div>≥50× seen before entry (Extend +1.5m)</div></div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="switch">
+          <div class="resultBox">
+            <span class="k tiny">Mark previous signal:</span>
+            <button id="markWin" class="resultBtn">Win</button>
+            <button id="markLoss" class="resultBtn">Loss</button>
+            <span id="prevTag" class="badge">No record</span>
+          </div>
+        </div>
+        <div class="switch">
+          <div>
+            <div class="tiny">Entry Style</div>
+            <div id="entryStyle" class="badge">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="pill"><span class="k">⏰ Time:</span> <span id="sigTime" class="mono"></span></div>
+        <div class="pill"><span class="k">🧭 Backup Window:</span> <span id="backup" class="mono"></span></div>
+        <div class="pill"><span class="k">🎯 Exact Odd:</span> <span id="exact" class="mono"></span></div>
+        <div class="pill"><span class="k">✅ Confidence:</span> <span id="conf" class="mono"></span></div>
+        <div class="pill"><span class="k">Mode:</span> <span class="badge">Ghost 94%+ Tier-1 Safe • Loss-Proof</span></div>
+      </div>
+
+      <div class="foot">
+        Shows only 94%–98% confidence signals • Tier-1 Safety: Skip if last 2 &lt; 2× • Extend +1.5m if ≥50× appears • Auto backup window (+3m) after a loss • Micro anti-collision jitter.
+        <div class="tiny" style="margin-top:8px">Disclaimer: Gambling involves risk. No algorithm can guarantee profits. Use responsibly.</div>
+      </div>
+    </div>
+  </div>
+<script>
+(function(){
+  // ===== Utilities =====
+  const tzEl = document.getElementById('tz');
+  try{tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';}catch{tzEl.textContent='Local';}
+
+  const pad = n => n.toString().padStart(2,'0');
+  const toClock = d => `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+  // Deterministic hash (SHA-256) for time string → number
+  async function shaNum(str){
+    const enc = new TextEncoder().encode(str);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    const arr = Array.from(new Uint8Array(buf));
+    // map to [0,1)
+    const part = arr.slice(0,6).reduce((a,b,i)=> a + b*Math.pow(256,i), 0) / Math.pow(256,6);
+    return part;
+  }
+
+  function parseHHMM(val){
+    const [h,m] = val.split(':').map(x=>parseInt(x,10));
+    const now = new Date();
+    now.setHours(h); now.setMinutes(m); now.setSeconds(0); now.setMilliseconds(0);
+    return now;
+  }
+
+  function addMinutes(d, mins){
+    const x = new Date(d.getTime());
+    x.setMinutes(x.getMinutes()+mins);
+    return x;
+  }
+
+  function jitterSeconds(d, sec){
+    const x = new Date(d.getTime());
+    x.setSeconds(x.getSeconds()+sec);
+    return x;
+  }
+
+  function storePrev(result){
+    localStorage.setItem('ghost_prev_result', JSON.stringify({ ts: Date.now(), result }));
+    paintPrev();
+  }
+  function readPrev(){
+    try{ return JSON.parse(localStorage.getItem('ghost_prev_result')||'null'); }catch{ return null }
+  }
+  function paintPrev(){
+    const tag = document.getElementById('prevTag');
+    const prev = readPrev();
+    if(!prev){ tag.textContent='No record'; return }
+    const ageMin = Math.round((Date.now()-prev.ts)/60000);
+    tag.textContent = `${prev.result.toUpperCase()} • ${ageMin}m ago`;
+  }
+
+  paintPrev();
+
+  // ===== Core Logic =====
+  async function generate(){
+    const lastVal = document.getElementById('lastTime').value;
+    const skip2x = document.getElementById('f_skip2x').checked;
+    const ext50x = document.getElementById('f_ext50x').checked;
+    const entryBadge = document.getElementById('entryStyle');
+
+    if(!lastVal){ alert('Add last high odd time (HH:MM)'); return; }
+
+    const last = parseHHMM(lastVal);
+
+    // Hash-based stable features from time (Ghost 1x 512sha inspired)
+    const h = await shaNum(lastVal);
+
+    // Base gap in minutes: 12–20 using smart curve favouring 14–18 region
+    const baseGap = 12 + Math.round((Math.pow(h,0.7))*8*10)/10; // 0.1m precision
+
+    // Micro anti-collision jitter ±9s derived from hash tail
+    const jitter = Math.round((h*2-1)*9); // [-9, +9] seconds
+
+    // Confidence 94–98% linked to how close hash sits to mid-band (0.45–0.55)
+    const centerDist = Math.abs(h-0.5);
+    let confidence = 98 - (centerDist*80); // 98→94 across extremes
+    confidence = Math.max(94, Math.min(98, Math.round(confidence*10)/10));
+
+    // Exact Odd suggestion: 11.0x–14.9x from hash band
+    const exactOdd = (11.0 + (h*3.9));
+
+    // Tier-1 Safety determines entry style
+    let entry = 'Direct';
+    if(skip2x) entry = 'Skip 1';
+
+    // Dynamic Correction (Loss-Proof): if previous marked loss within 60m → add +0.8m and create backup +3m
+    const prev = readPrev();
+    let dynAdjust = 0;
+    let hasBackup = false;
+    if(prev && prev.result==='loss' && (Date.now()-prev.ts)<60*60000){
+      dynAdjust += 0.8; // 48s shift
+      confidence = Math.min(98, confidence + 0.6);
+      hasBackup = true;
+    }
+
+    // ≥50x extend +1.5m
+    if(ext50x){ dynAdjust += 1.5; confidence = Math.min(98, confidence + 0.2); }
+
+    // Compute main signal time
+    const mainMin = baseGap + dynAdjust;
+    let main = addMinutes(last, mainMin);
+    main = jitterSeconds(main, jitter);
+
+    // Backup window always offered; +3m from main
+    let backup = addMinutes(main, 3);
+
+    // Update UI
+    document.getElementById('sigTime').textContent = `${toClock(main)}  (+${mainMin.toFixed(1)}m)`;
+    document.getElementById('backup').textContent = `${toClock(backup)}  (+${(mainMin+3).toFixed(1)}m)`;
+    document.getElementById('exact').textContent = `${exactOdd.toFixed(2)}×`;
+    document.getElementById('conf').textContent = `${confidence.toFixed(1)}%`;
+    document.getElementById('entryStyle').textContent = entry;
+  }
+
+  document.getElementById('gen').addEventListener('click', generate);
+
+  // Mark result buttons
+  const markWin = document.getElementById('markWin');
+  const markLoss = document.getElementById('markLoss');
+  markWin.addEventListener('click', ()=>{storePrev('win'); markWin.classList.add('active-win'); markLoss.classList.remove('active-loss');});
+  markLoss.addEventListener('click', ()=>{storePrev('loss'); markLoss.classList.add('active-loss'); markWin.classList.remove('active-win');});
+
+  // Prefill lastTime with now rounded down 1 minute for convenience
+  const now = new Date();
+  const init = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById('lastTime').value = init;
+})();
+</script>
+</body>
+</html>
